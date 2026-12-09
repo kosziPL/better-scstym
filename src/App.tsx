@@ -43,11 +43,25 @@ const toggleSideBar = () => {
 }
 
 function App() {
+  let menuButton!: HTMLButtonElement;
+
+  function onMenuButtonClicked() {
+    toggleSideBar();
+
+    if (!sideBarOpen()) {
+      menuButton.classList.add("closed");
+    } else {
+      menuButton.classList.remove("closed");
+    }
+  }
+
   return (
     <>
       <nav>
         <div class="left">
-          <img src={menu} alt="Show menu" class="menu"/>
+          <button class="menu" ref={menuButton} onClick={onMenuButtonClicked}>
+            <img src={menu} alt="Show menu"/>
+          </button>
           <div class="app-brand">
             <img src={play} alt="App logo" />
             <p class="scstym">Some Cool Stuff To Your Music</p>
@@ -82,11 +96,6 @@ function App() {
 
         </main>
         <footer class="player">
-          <div class="navigation">
-            <button class="previous"><img src={previous} alt="Previous" /></button>
-            <button class="playpause"><img src={playArrow} alt="Play" /></button>
-            <button class="next"><img src={next} alt="Next" /></button>
-          </div>
           <div class="song">
             <div class="cover">
               <img src={pfp} alt="Track cover" />
@@ -95,6 +104,11 @@ function App() {
               <p class="title">Title</p>
               <p class="artist">Jkb & Koszi</p>
             </div>
+          </div>
+          <div class="navigation">
+            <button class="previous"><img src={previous} alt="Previous" /></button>
+            <button class="playpause"><img src={playArrow} alt="Play" /></button>
+            <button class="next"><img src={next} alt="Next" /></button>
           </div>
           <div class="prefs">
             <button><img src={volumeUp} alt="Volume" /></button>
