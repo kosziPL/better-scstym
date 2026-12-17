@@ -98,6 +98,15 @@ nav {
     grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) 80px;
     height: 100dvh;
+    transition: grid-template-columns 0.2s ease-out;
+
+    &.sideclosed {
+        grid-template-columns: 0px minmax(0, 1fr);
+
+        aside {
+            border-right-width: 0;
+        }
+    }
 
     aside {
         display: flex;
@@ -107,6 +116,7 @@ nav {
         grid-column: 1;
         grid-row: 1;
         border-right: 2px solid #555;
+        overflow: hidden;
 
         justify-content: space-between;
 
@@ -142,6 +152,10 @@ nav {
         grid-row: 1;
         min-width: 0;
         min-height: 0;
+
+        padding-top: 3.5rem;
+
+        overflow: auto;
     }
 
     .player {
@@ -218,6 +232,10 @@ nav {
 
             button {
                 height: 47%;
+
+                &.off {
+                    opacity: 0.5;
+                }
             }
         }
     }

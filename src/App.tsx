@@ -11,9 +11,6 @@ import previous from "./assets/previous.svg";
 import playArrow from "./assets/play_arrow.svg";
 import pause from "./assets/pause.svg";
 import next from "./assets/next.svg";
-import shuffle from "./assets/shuffle.svg";
-import repeat from "./assets/repeat.svg";
-import repeatOne from "./assets/repeat_one.svg";
 import playbackRate from "./assets/playback_rate.svg";
 import volumeUp from "./assets/volume_up.svg";
 import volumeOff from "./assets/volume_off.svg";
@@ -27,39 +24,27 @@ import './App.css';
 import { createSignal } from "solid-js";
 
 // -- COMPONENTS
-import { 
-  SideBarOption,
-  type SideBarOptionProps
-} from "./SideBarOption";
+import { SideBarOption} from "./SideBarOption";
+import Repeat from "./ui/components/Repeat"
+import Shuffle from "./ui/components/Shuffle";
 
 importGoogleFont(
   "https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap"
 )
 
 const [sideBarOpen, setSideBarOpen] = createSignal(true);
-
 const toggleSideBar = () => {
   setSideBarOpen(open => !open)
 }
 
+const [currentScreen, setCurrentScreen] = createSignal("");
+
 function App() {
-  let menuButton!: HTMLButtonElement;
-
-  function onMenuButtonClicked() {
-    toggleSideBar();
-
-    if (!sideBarOpen()) {
-      menuButton.classList.add("closed");
-    } else {
-      menuButton.classList.remove("closed");
-    }
-  }
-
   return (
     <>
       <nav>
         <div class="left">
-          <button class="menu" ref={menuButton} onClick={onMenuButtonClicked}>
+          <button class="menu" aria-expanded={sideBarOpen()} aria-controls="sidebar" onClick={toggleSideBar}>
             <img src={menu} alt="Show menu"/>
           </button>
           <div class="app-brand">
@@ -71,8 +56,8 @@ function App() {
           <img src={pfp} alt="Account logo" />
         </div>
       </nav>
-      <div class="app">
-        <aside>
+      <div class="app" classList={{ sideclosed: !sideBarOpen() }}>
+        <aside id="sidebar" inert={!sideBarOpen()}>
           <div class="top">
             <SideBarOption name="Home" 
                            icon={home} 
@@ -93,7 +78,7 @@ function App() {
           </div>
         </aside>
         <main>
-
+          <p>Normalny tekst</p>
         </main>
         <footer class="player">
           <div class="song">
@@ -112,8 +97,8 @@ function App() {
           </div>
           <div class="prefs">
             <button><img src={volumeUp} alt="Volume" /></button>
-            <button><img src={shuffle} alt="Shuffle" /></button>
-            <button><img src={repeat} alt="Repeat" /></button>
+            <Shuffle />
+            <Repeat />
             <button><img src={playbackRate} alt="Playback rate" /></button>
             <button><img src={more} alt="More" /></button>
           </div>
